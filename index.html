@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        :root {
+            --pink-bg: #ffeef2;
+            --hot-pink: #ff4d6d;
+            --soft-pink: #ffb3c1;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--pink-bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; animation: slideIn 0.5s ease; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--hot-pink); margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; }
+
+        .btn {
+            background: var(--hot-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        /* Music Bar */
+        #music-player {
+            background: #fff0f3;
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px dashed var(--hot-pink);
+        }
+
+        /* Cake Interaction */
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #6d4c41;
+            margin: 40px auto;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            cursor: pointer;
+            border-top: 10px solid #fff;
+        }
+        .cake::after {
+            content: "🕯️";
+            position: absolute;
+            top: -35px;
+            left: 42%;
+            font-size: 25px;
+        }
+        .cut-line {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            border-top: 2px dashed white;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <audio id="bg-music" loop>
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="music-player">
+            <span style="font-size: 12px;">🎵 Playing Birthday Vibes...</span><br>
+            <button onclick="toggleMusic()" style="background:none; border:none; color:var(--hot-pink); cursor:pointer; font-size:12px;">Pause/Play</button>
+        </div>
+
+        <div id="step1" class="step active">
+            <span style="font-size: 50px;">🎀</span>
+            <h1>Happy Birthday, Beautiful!</h1>
+            <p>I've created a small digital surprise just for you. Are you ready to see it?</p>
+            <button class="btn" onclick="startExperience()">Let's Gooo</button>
+        </div>
+
+        <div id="step2" class="step">
+            <h3>A Letter for You 💌</h3>
+            <div style="text-align: left; background: #fffafb; padding: 15px; border-radius: 15px; border-left: 5px solid var(--hot-pink);">
+                <p>To my favorite person,</p>
+                <p>Today is all about you. You bring so much light into my life, and I wanted to make sure you felt extra special today.</p>
+                <p><i>- Always yours</i></p>
+            </div>
+            <button class="btn" onclick="showStep(3)">Continue ✨</button>
+        </div>
+
+        <div id="step3" class="step">
+            <h3>Cut Your Cake! 🍰</h3>
+            <p>Tap the cake to make a wish and cut it!</p>
+            <div class="cake" onclick="cutCake()">
+                <div id="cut" class="cut-line"></div>
+            </div>
+            <div id="wish-msg" style="display:none;">
+                <p>✨ <b>Make a wish!</b> ✨</p>
+                <button class="btn" onclick="showStep(4)">Next Surprise</button>
+            </div>
+        </div>
+
+        <div id="step4" class="step">
+            <h1>All Wishes Unlocked! 💖</h1>
+            <p>I hope your day is as amazing as you are. Check your phone for your real gift next!</p>
+            <span style="font-size: 40px;">🎁🎂🎉</span>
+            <br>
+            <button class="btn" onclick="location.reload()">Replay</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function startExperience() {
+            music.play().catch(e => console.log("Autoplay blocked, waiting for interaction"));
+            document.getElementById('music-player').style.display = 'block';
+            showStep(2);
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+        }
+
+        function toggleMusic() {
+            if (music.paused) music.play();
+            else music.pause();
+        }
+
+        function cutCake() {
+            document.getElementById('cut').style.display = 'block';
+            document.getElementById('wish-msg').style.display = 'block';
+            // Simple haptic-like effect
+            document.querySelector('.cake').style.transform = 'scale(0.95)';
+        }
+    </script>
+</body>
+</html>
